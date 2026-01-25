@@ -43,7 +43,7 @@ constexpr VariadicUnion<T, Ts...> make_union(V&& v)
 template<typename V, std::size_t I>
 constexpr VariadicUnion<> make_union(V&& v)
 {
-	static_assert(false, "Cannot assign to empty union");
+	static_assert(false, "Cannot assign to an empty union");
 	return VariadicUnion<>{};
 }
 
@@ -91,6 +91,11 @@ class Or
 	using T = std::tuple_element_t<I, std::tuple<Ts...>>;
 
 public:
+	template<typename S>
+	constexpr Or(S&& arg)
+	{
+	}
+
 	template<std::size_t I>
 	static constexpr Or intro(T<I - 1> init)
 	{
