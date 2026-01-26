@@ -1,0 +1,30 @@
+Checks: '*,
+-altera-*,
+-fuchsia-*,
+-llvmlibc-*,
+-*-avoid-c-arrays,
+-*-vararg,
+-google-build-using-namespace,
+-modernize-use-trailing-return-type,
+-readability-identifier-length,
+-readability-redundant-access-specifiers'
+
+WarningsAsErrors: ''
+HeaderFileExtensions:
+  - ''
+  - h
+  - hh
+  - hpp
+  - hxx
+  - tpp
+ImplementationFileExtensions:
+  - c
+  - cc
+  - cpp
+  - cxx
+HeaderFilterRegex: 'src/.*'
+ExcludeHeaderFilterRegex: ''
+FormatStyle:     file
+User:            kalafior
+CheckOptions:    {}
+SystemHeaders:   false
