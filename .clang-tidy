@@ -5,6 +5,7 @@ Checks: '*,
 -*-avoid-c-arrays,
 -*-vararg,
 -google-build-using-namespace,
+-misc-no-recursion,
 -modernize-use-trailing-return-type,
 -readability-identifier-length,
 -readability-redundant-access-specifiers'

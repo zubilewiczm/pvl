@@ -2,7 +2,6 @@
 #define D_PVL_MEM_ARRAY_H
 
 #include <cstddef>
-#include <initializer_list>
 #include <memory>
 
 #include "../lang/ErrCheck.h"
@@ -21,6 +20,9 @@ public:
 
 	using SafeRef = lang::ErrCheck<T&, OutOfBounds>;
 	using SafeConstRef = lang::ErrCheck<const T&, OutOfBounds>;
+
+	using iterator = T*;
+	using const_iterator = const T*;
 
 public:
 	explicit Array(std::size_t size);
@@ -41,12 +43,12 @@ public:
 	std::size_t size() const { return mSize; }
 	bool isInBounds(const std::size_t idx) const { return idx < mSize; }
 
-	T* begin() { return &mBuffer[0]; }
-	T* end() { return begin() + mSize; }
-	const T* begin() const { return &mBuffer[0]; }
-	const T* end() const { return begin() + mSize; }
-	const T* cbegin() const { return begin(); }
-	const T* cend() const { return end(); }
+	iterator begin() { return &mBuffer[0]; }
+	iterator end() { return begin() + mSize; }
+	const_iterator begin() const { return &mBuffer[0]; }
+	const_iterator end() const { return begin() + mSize; }
+	const_iterator cbegin() const { return begin(); }
+	const_iterator cend() const { return end(); }
 
 private:
 	std::unique_ptr<T[]> mBuffer;
