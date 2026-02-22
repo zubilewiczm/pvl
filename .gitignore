@@ -1,5 +1,9 @@
 *.o
 *.txt
+*.json
 
+!LICENSE.txt
+
+.cache/
 bin/
 obj/
